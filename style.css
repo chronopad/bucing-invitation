@@ -12,9 +12,9 @@
   --brass: #c9a86a;
   --cream: #f1e3bd;
   /* type scale */
-  --fs-label: 12px; --fs-small: 15px; --fs-body: 16px; --fs-time: 20px; --fs-display: clamp(48px, 14vw, 68px);
+  --fs-label: 12px; --fs-small: 15px; --fs-body: 16px; --fs-time: 20px; --fs-display: clamp(36px, 10.5vw, 52px);
   /* 8px rhythm */
-  --s-1: 4px; --s-2: 8px; --s-3: 20px; --s-4: 24px; --s-5: 32px;
+  --s-1: 4px; --s-2: 8px; --s-3: 16px; --s-4: 24px; --s-5: 28px;
   --serif: "Noto Serif Display", "Iowan Old Style", Georgia, serif;
   color-scheme: dark;
 }
@@ -45,7 +45,7 @@ body {
 }
 .card {
   width: min(100%, 420px);
-  padding: clamp(28px, 7vw, 44px) clamp(22px, 6vw, 40px);
+  padding: clamp(28px, 7vw, 40px) clamp(20px, 6vw, 36px);
   text-align: center;
   background: linear-gradient(rgba(214, 140, 70, 0.07), transparent 40%), rgba(12, 26, 36, 0.55);
   -webkit-backdrop-filter: blur(5px) saturate(1.1); backdrop-filter: blur(5px) saturate(1.1);
@@ -55,7 +55,7 @@ body {
   animation: rise 1400ms cubic-bezier(0.22, 1, 0.36, 1) 300ms backwards;
 }
 :where(.card p, .card h1, .card header) { margin: 0; }
-.mark { display: block; width: 64px; height: auto; margin: 0 auto var(--s-4); color: var(--brass); }
+.mark { display: block; width: 52px; height: auto; margin: 0 auto var(--s-4); color: var(--brass); }
 
 .eyebrow, .venue-name {
   font-size: var(--fs-label); font-weight: 500; line-height: 1.4;
@@ -66,7 +66,7 @@ h1 {
   font-family: var(--serif); font-weight: 700; font-size: var(--fs-display);
   line-height: 1; letter-spacing: 0.01em; color: var(--cream);
 }
-.rule { width: 32px; height: 0; margin: var(--s-4) auto; border: 0; border-top: 1px solid rgba(201, 168, 106, 0.5); }
+.rule { width: 14px; height: 0; margin: var(--s-4) auto; border: 0; border-top: 1px solid rgba(201, 168, 106, 0.35); }
 
 .when, .venue { display: grid; justify-items: center; text-wrap: balance; }
 .when { color: var(--cream); }
