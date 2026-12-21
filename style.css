@@ -10,6 +10,12 @@
   --koi-light: #cdbfa6;
   --koi-dark: #141a20;
   --brass: #c9a86a;
+  --cream: #f1e3bd;
+  /* type scale */
+  --fs-label: 12px; --fs-small: 15px; --fs-body: 16px; --fs-time: 20px; --fs-display: clamp(48px, 14vw, 68px);
+  /* 8px rhythm */
+  --s-1: 4px; --s-2: 8px; --s-3: 20px; --s-4: 24px; --s-5: 32px;
+  --serif: "Noto Serif Display", "Iowan Old Style", Georgia, serif;
   color-scheme: dark;
 }
 
@@ -48,17 +54,27 @@ body {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
   animation: rise 1400ms cubic-bezier(0.22, 1, 0.36, 1) 300ms backwards;
 }
-.card p, .card h1 { margin: 0; }
-.mark { width: 64px; height: auto; color: var(--brass); margin-bottom: clamp(18px, 4vh, 28px); }
-.to { font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 500; }
-h1 {
-  font-family: "Noto Serif Display", "Iowan Old Style", Georgia, serif; font-weight: 700;
-  font-size: clamp(44px, 13vw, 64px); line-height: 1.1; letter-spacing: 0.02em;
-  color: #f1e3bd; margin-top: 6px !important;
+:where(.card p, .card h1, .card header) { margin: 0; }
+.mark { display: block; width: 64px; height: auto; margin: 0 auto var(--s-4); color: var(--brass); }
+
+.eyebrow, .venue-name {
+  font-size: var(--fs-label); font-weight: 500; line-height: 1.4;
+  letter-spacing: 0.28em; text-transform: uppercase; text-indent: 0.28em; /* re-centres tracked caps */
 }
-.when { margin-top: clamp(20px, 4vh, 30px) !important; font-size: clamp(14px, 4.1vw, 17px); letter-spacing: 0.03em; white-space: nowrap; color: #f1e3bd; }
-.where { margin-top: 6px !important; font-size: clamp(13px, 3.8vw, 15px); letter-spacing: 0.04em; }
-.from { margin-top: clamp(22px, 5vh, 34px) !important; font-size: 15px; letter-spacing: 0.1em; opacity: 0.85; }
+h1 {
+  margin-top: var(--s-2);
+  font-family: var(--serif); font-weight: 700; font-size: var(--fs-display);
+  line-height: 1; letter-spacing: 0.01em; color: var(--cream);
+}
+.rule { width: 32px; height: 0; margin: var(--s-4) auto; border: 0; border-top: 1px solid rgba(201, 168, 106, 0.5); }
+
+.when, .venue { display: grid; justify-items: center; text-wrap: balance; }
+.when { color: var(--cream); }
+.date { font-size: var(--fs-body); line-height: 1.5; letter-spacing: 0.02em; }
+.time { margin-top: var(--s-1); font-size: var(--fs-time); font-weight: 500; line-height: 1.3; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+.venue { margin-top: var(--s-3); }
+.venue-place { margin-top: var(--s-1); font-size: var(--fs-small); line-height: 1.5; letter-spacing: 0.02em; }
+.from { margin-top: var(--s-5); font-size: var(--fs-small); letter-spacing: 0.08em; opacity: 0.85; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) { .card { animation: none; } }
