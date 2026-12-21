@@ -3,7 +3,8 @@
   "use strict";
   const { createPond } = window.AsciiKoi;
   const root = document.documentElement;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* the koi always swim: the pond is the point, and it moves slowly */
+  const reduce = false;
   const cssVar = n => getComputedStyle(root).getPropertyValue(n).trim();
   const palette = () => ({
     water: cssVar("--pond"), ink: cssVar("--ink"), accent: cssVar("--accent"),

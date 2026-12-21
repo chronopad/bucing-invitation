@@ -3,12 +3,12 @@
 @font-face { font-family: "Jost"; font-weight: 500; font-display: swap; src: url("fonts/jost-500.woff2") format("woff2"); }
 
 :root {
-  /* KITA palette: deep teal water, brass-gold type, orange koi */
-  --pond: #0b3533;
-  --ink: #e4d3a8;
-  --accent: #ea7600;
-  --koi-light: #efe6d2;
-  --koi-dark: #2a2622;
+  /* Blue-hour pond: dusk water, brass-gold type, ember koi */
+  --pond: #0f2230;
+  --ink: #bfae8a;
+  --accent: #c9622a;
+  --koi-light: #cdbfa6;
+  --koi-dark: #141a20;
   --brass: #c9a86a;
   color-scheme: dark;
 }
@@ -23,6 +23,15 @@ body {
 }
 #pond { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 
+/* dusk light over the pond: amber glow at the top, darker toward the edges and bottom */
+.dusk {
+  position: fixed; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(140% 60% at 50% 0%, rgba(232, 128, 72, 0.30), rgba(150, 70, 80, 0.10) 45%, transparent 75%),
+    radial-gradient(130% 100% at 50% 40%, transparent 45%, rgba(4, 8, 20, 0.5) 100%),
+    linear-gradient(transparent 55%, rgba(4, 10, 18, 0.35));
+}
+
 .stage {
   position: fixed; inset: 0; z-index: 1; display: grid; place-items: center;
   padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
@@ -32,7 +41,7 @@ body {
   width: min(100%, 420px);
   padding: clamp(28px, 7vw, 44px) clamp(22px, 6vw, 40px);
   text-align: center;
-  background: rgba(11, 53, 51, 0.5);
+  background: linear-gradient(rgba(214, 140, 70, 0.07), transparent 40%), rgba(12, 26, 36, 0.55);
   -webkit-backdrop-filter: blur(5px) saturate(1.1); backdrop-filter: blur(5px) saturate(1.1);
   border: 1px solid rgba(201, 168, 106, 0.45);
   border-radius: 4px;
